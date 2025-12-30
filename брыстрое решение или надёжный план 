@@ -1,0 +1,13 @@
+import requests
+from io import BytesIO
+
+async def send_image(bot, chat_id, image_url, caption):
+    r = requests.get(image_url, timeout=10)
+    img = BytesIO(r.content)
+    img.name = "photo.jpg"
+
+    await bot.send_photo(
+        chat_id=chat_id,
+        photo=img,
+        caption=caption,
+    )

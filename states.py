@@ -1,0 +1,1 @@
+CITY, ROOMS, PRICE, SHOW = range(4)
